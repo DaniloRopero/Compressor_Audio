@@ -12,11 +12,11 @@
       <FILE id="iHWpid" name="PluginEditor.cpp" compile="1" resource="0"
             file="Source/PluginEditor.cpp"/>
       <FILE id="FczCxe" name="AdaptiveController.h" compile="0" resource="0"
-            file="../../../../../Users/danil/Downloads/AdaptiveController.h"/>
+            file="Source/AdaptiveController.h"/>
       <FILE id="sAqfgC" name="PluginEditor.h" compile="0" resource="0" file="Source/PluginEditor.h"/>
     </GROUP>
     <FILE id="hMfzyS" name="AdaptiveController.cpp" compile="1" resource="0"
-          file="../../../../../Users/danil/Downloads/AdaptiveController.cpp"/>
+          file="Source/AdaptiveController.cpp"/>
     <FILE id="Zbvnvu" name="CompressorComponents.cpp" compile="1" resource="0"
           file="Source/CompressorComponents.cpp"/>
     <FILE id="RLHhMf" name="CompressorComponents.h" compile="0" resource="0"
