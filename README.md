@@ -73,7 +73,9 @@ Projucer as regenera a cada salvamento.
 - **MATLAB R2020a ou superior.** Não há *toolbox* adicional; tudo é MATLAB
   base. A exportação usa `exportgraphics`.
 - **JUCE 8** com o Projucer.
-- **Microsoft Visual Studio** (MSVC, 64 bits), no Windows.
+- **Microsoft Visual Studio** (MSVC, 64 bits), no Windows. Os `.jucer` trazem o
+  exportador do Visual Studio 2026; para outra versão, ou para Linux e macOS,
+  acrescente o exportador correspondente no Projucer antes de salvar.
 - **DAW compatível com VST3** para uso do *plugin*. Os testes foram feitos
   no Ableton Live.
 
@@ -81,8 +83,10 @@ Projucer as regenera a cada salvamento.
 
 ## Como compilar o plugin
 
-1. Abra o arquivo `.jucer` de `NewProject/` no Projucer e confira o caminho
-   dos módulos do JUCE.
+1. Abra o arquivo `.jucer` de `NewProject/` no Projucer e **corrija o caminho
+   dos módulos do JUCE**. Os projetos vêm com `../modules`, que supõe a pasta
+   `modules` do JUCE 8 na raiz do repositório; aponte para onde ela estiver na
+   sua instalação. O mesmo vale para `CompressorOffline/`.
 2. Salve o projeto no Projucer. Isso regenera `Builds/` e
    `JuceLibraryCode/`. Sem salvar, o Visual Studio continua com a lista
    antiga de arquivos.
@@ -168,6 +172,7 @@ desejado. Cada script salva o próprio PNG.
 
 | Script | Produz |
 |---|---|
+| `gerar_sinais_validacao.m` | Os dois sinais de entrada do capítulo: `sinal_teste.wav` e `sinal_degrau.wav`. **Rode este primeiro.** |
 | `validacao_cruzada.m` | Comparação amostra a amostra entre protótipo e implementação |
 | `acomodacao.m` | Evolução do envelope de ganho após a transição de nível |
 | `metricas_dinamica.m` | Métricas de faixa dinâmica e sensibilidade à janela de guarda |
@@ -199,6 +204,23 @@ implementação seguem três passos: gerar o sinal no MATLAB, processá-lo com o
 ```
 ```matlab
 >> ratio_efetiva         % lê os dois .wav e gera a curva
+```
+
+Os ensaios do Capítulo 8 partem do mesmo princípio, e o primeiro passo é
+gerar os dois sinais de entrada:
+
+```matlab
+>> gerar_sinais_validacao     % escreve sinal_teste.wav e sinal_degrau.wav
+```
+```
+> CompressorOffline sinal_teste.wav  saida.wav
+> CompressorOffline sinal_degrau.wav degrau.wav
+```
+```matlab
+>> validacao_cruzada     % erro amostra a amostra
+>> acomodacao            % evolução do envelope após a transição
+>> metricas_dinamica     % métricas de faixa dinâmica
+>> constantes_de_tempo   % τ_A e τ_R sob três excitações
 ```
 
 Na camada adaptativa, cada sinal é processado com **apenas** o modo
@@ -317,4 +339,6 @@ espectral sem precisar de janelamento.
 ## Licença
 
 Material acadêmico, disponibilizado para consulta e verificação dos
-resultados apresentados na monografia.
+resultados apresentados na monografia. Não há concessão de licença de uso,
+modificação ou redistribuição: para qualquer uso além da leitura e da
+reprodução dos ensaios aqui descritos, entre em contato com o autor.
